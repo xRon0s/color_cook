@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>料理から、色を採集する。</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top">色の再構築</a>
+    <nav class="main-nav" aria-label="メインナビゲーション">
+      <a class="nav-link active" href="#studio">スタジオ</a>
+      <a class="nav-link" href="#history">ヒストリー</a>
+      <a class="nav-link" href="#collection">コレクション <span class="collection-count" id="collection-count">0</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="intro shell" id="studio">
+      <div class="intro-copy">
+        <h1>料理から色を抽出する。</h1>
+      </div>
+    </section>
+
+    <section class="workspace shell">
+      <div class="section-heading">
+        <div><h2>色を抽出する</h2></div>
+        <p class="muted small">素材の写真とできあがった料理の写真を<br class="desktop-break">それぞれアップロードしてください。</p>
+      </div>
+      <div class="upload-grid">
+        <article class="upload-card" data-kind="ingredients">
+          <div class="upload-card-head"><span class="step-number">A</span><span>素材の色</span><span class="upload-status">任意</span></div>
+          <label class="dropzone" for="ingredients-input">
+            <input id="ingredients-input" type="file" accept="image/*" multiple>
+            <span class="upload-plus">+</span>
+            <span class="drop-title">素材の写真を追加</span>
+            <span class="drop-subtitle">画像をドロップ、またはクリック</span>
+            <span class="file-preview" id="ingredients-preview"></span>
+          </label>
+        </article>
+        <article class="upload-card" data-kind="dish">
+          <div class="upload-card-head"><span class="step-number">B</span><span>料理の色</span><span class="upload-status">必須</span></div>
+          <label class="dropzone" for="dish-input">
+            <input id="dish-input" type="file" accept="image/*" multiple>
+            <span class="upload-plus">+</span>
+            <span class="drop-title">料理の写真を追加</span>
+            <span class="drop-subtitle">画像をドロップ、またはクリック</span>
+            <span class="file-preview" id="dish-preview"></span>
+          </label>
+        </article>
+      </div>
+      <div class="action-row">
+        <button class="button button-dark" id="analyze-button"><span>色を抽出する</span><span class="button-arrow">↗</span></button>
+      </div>
+      <p class="error-message" id="error-message" role="alert"></p>
+    </section>
+
+    <section class="results shell" id="results">
+      <div class="section-heading result-heading">
+        <div><h2>色の分析と再構築 <span class="dish-label" id="dish-label">—</span></h2></div>
+        <button class="text-button" id="save-button" type="button"><span class="save-icon">＋</span> コレクションに保存</button>
+      </div>
+      <div class="photo-strip" id="photo-strip"></div>
+      <div class="result-grid">
+        <div class="palette-card">
+          <div class="palette-topline"><span>EXTRACTED PALETTE</span><span id="palette-date">—</span></div>
+          <div class="palette-swatches" id="palette-swatches"></div>
+          <div class="palette-legend" id="palette-legend"></div>
+          <div class="palette-caption"><span class="caption-dot"></span> 写真の色を割合の大きい順に表示</div>
+        </div>
+        <div class="art-card">
+          <div class="art-heading"><div><p class="eyebrow">03 / COMPOSITION</p><h3>色のかたち</h3></div><button class="icon-button" id="regenerate-button" title="作品を再生成" aria-label="作品を再生成">↻</button></div>
+          <div class="artwork-wrap"><canvas id="artwork" aria-label="抽出した色から生成した抽象作品"></canvas><span class="artwork-index">IROIRO — 024</span></div>
+          <div class="art-foot"><span>抽出した色と、その比率から生成</span><button class="download-link" id="download-button">作品を保存 <span>↓</span></button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="history-section" id="history">
+      <div class="shell">
+        <div class="section-heading">
+          <div><h2>色の記録</h2></div>
+          <a class="text-button" href="#collection">コレクションを見る <span>↗</span></a>
+        </div>
+        <div class="history-list" id="history-list"></div>
+      </div>
+    </section>
+
+    <section class="collection-section shell" id="collection">
+      <div class="collection-banner">
+        <div><h2>色のコレクション</h2><p>心に留まる再構築された色を。</p></div>
+        <div class="collection-flower" aria-hidden="true">✳</div>
+      </div>
+      <div class="collection-grid" id="collection-grid"></div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
